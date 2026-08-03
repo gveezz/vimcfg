@@ -14,7 +14,7 @@ usage () {
     echo "Args:"
     echo "-r: remote install"
     echo "-g: get setup"
-    echo "-g: set setup"
+    echo "-s: set setup"
     echo "-d: remote dir"
     echo "-u: remote user"
     echo "-h: remote host"

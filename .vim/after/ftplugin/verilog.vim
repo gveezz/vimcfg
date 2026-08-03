@@ -141,11 +141,12 @@ function! RenameCmlToSnk(br, wf)
 endfunction
 
 function! AddLineComment()
-   if len(getline('.')) > 0
-      silent! :s/$/ gn\/ /g
-   else
-      silent! :norm 80i/
-   endif
+   "if len(getline('.')) > 0
+   "   silent! :s/$/ gn\/ /g
+   "else
+   "   silent! :norm 80i/
+   "endif
+   normal! I//
 endfunction
 
 function! AddMultiLineComment() range

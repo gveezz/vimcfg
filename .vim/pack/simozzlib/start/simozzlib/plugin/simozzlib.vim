@@ -1,3 +1,5 @@
+" :s/\(\zs, .\{-}\)\{3}/\r/g
+
 function! TestRange() range
     echo a:firstline.' - '.a:lastline
 endfunction

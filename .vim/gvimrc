@@ -681,12 +681,12 @@ snoremap <silent> <nowait> <End> <Esc>$
 xnoremap <silent> <nowait> <End> $
 
 " <ScrollWheelUp> <ScrollWheelDown>
-inoremap <silent> <nowait> <ScrollWheelUp> <C-o>:call ScrollWheelUp(winheight('.')/6)<CR>
-inoremap <silent> <nowait> <ScrollWheelDown> <C-o>:call ScrollWheelDown(winheight('.')/6)<CR>
-nnoremap <silent> <nowait> <ScrollWheelUp> :call ScrollWheelUp(winheight('.')/6)<CR>
-nnoremap <silent> <nowait> <ScrollWheelDown> :call ScrollWheelDown(winheight('.')/6)<CR>
-xnoremap <silent> <nowait> <ScrollWheelUp> <C-c>:call ScrollWheelUp(winheight('.')/6)<CR>
-xnoremap <silent> <nowait> <ScrollWheelDown> <C-c>:call ScrollWheelUp(winheight('.')/6)<CR>
+inoremap <silent> <nowait> <ScrollWheelUp> <C-o>:call ScrollWheelUp(winheight('.')/10)<CR>
+inoremap <silent> <nowait> <ScrollWheelDown> <C-o>:call ScrollWheelDown(winheight('.')/10)<CR>
+nnoremap <silent> <nowait> <ScrollWheelUp> :call ScrollWheelUp(winheight('.')/10)<CR>
+nnoremap <silent> <nowait> <ScrollWheelDown> :call ScrollWheelDown(winheight('.')/10)<CR>
+xnoremap <silent> <nowait> <ScrollWheelUp> <C-c>:call ScrollWheelUp(winheight('.')/10)<CR>
+xnoremap <silent> <nowait> <ScrollWheelDown> <C-c>:call ScrollWheelUp(winheight('.')/10)<CR>
 
 vnoremap <silent> <nowait> <M-v> <nop>
 xnoremap <silent> <nowait> <Up> k
