@@ -43,19 +43,14 @@ always_comb begin
 
 end
 
-always_ff @(posedge sclk_i or negedge arst_i) begin
-    if (!arst_i) begin
+always_ff @(posedge sclk_i) begin
+    data_vld_o <= data_vld_i;
+    data_o <= data_o;
+
+    if (!srst_i) begin
         data_vld_o <= 0;
         data_o <= 0;
-    end else begin
-        data_vld_o <= data_vld_i;
-        data_o <= data_o;
-
-        if (!srst_i) begin
-            data_vld_o <= 0;
-            data_o <= 0;
-        end    
-    end
+    end    
 end
 
 endmodule 
