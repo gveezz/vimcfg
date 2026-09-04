@@ -1,5 +1,25 @@
 " :s/\(\zs, .\{-}\)\{3}/\r/g
 
+function! DeleteStrBlk (start, end)
+
+     call search(a:start)
+     let l:fline = line(".")
+     call search(a:end)
+     let l:lline = line(".")
+     echo bufnr()." ".l:fline." to ".l:lline
+     call deletebufline(bufnr(), l:fline, l:lline)
+     
+endfunction
+
+function! DeleteStr (str)
+     silent! exec ":%s/".a:str."//g"
+endfunction
+
+function! DeleteLineStr (str)
+     silent! exec ":%g/".a:str."/d"
+endfunction
+
+
 function! TestRange() range
     echo a:firstline.' - '.a:lastline
 endfunction
