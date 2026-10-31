@@ -8,7 +8,6 @@ function! DeleteStrBlk (start, end)
      let l:lline = line(".")
      echo bufnr()." ".l:fline." to ".l:lline
      call deletebufline(bufnr(), l:fline, l:lline)
-     
 endfunction
 
 function! DeleteStr (str)
