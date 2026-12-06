@@ -189,7 +189,7 @@ augroup BufWinIn
    autocmd BufEnter * if ((&ft != "help") 
                       \ && (&ft != "netrw")
                       \ && (&ft != "vimfm")) |  
-                      \ startinsert |  
+                      \ silent! startinsert |  
                       \ endif
    autocmd BufAdd,BufCreate,BufNewFile * silent! call AddFtDict()
 augroup end

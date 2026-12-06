@@ -16,7 +16,7 @@ entity $COMPONENT_NAME is
         data_i : in std_logic_vector(DATA_W-1 downto 0);
         data_o : out std_logic_vector(DATA_W-1 downto 0)
     );
-end entity $COMPONENT_NAME;
+end entity;
 
 -- Architecture 
 architecture rtl of $COMPONENT_NAME is
@@ -28,4 +28,4 @@ begin
             data_out(DATA_W-1 downto 0) <= data_i(DATA_W-1 downto 0);
         end if;
     end process;
-end architecture rtl;
+end architecture;
