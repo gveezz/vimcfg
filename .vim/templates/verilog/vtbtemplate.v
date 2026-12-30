@@ -1,19 +1,20 @@
 `timescale 1ns/1ps
 // Headers include
 
-module $COMPONENT_NAME # (
-    // Configurable parameters
-) (
-
-);
+module $COMPONENT_NAME ();
 
 // External functions and tasks
-// Miscellaneous parameter task and functions
 
 // Localparams
+localparam RST_CLK_CYCLES = 10;
+// Specparams
+
+// Variables
+real clk_prd;
 
 // Sequerntial logic
-
+reg tb_sclk;
+reg tb_srst;
 // Combinational logic
 
 // Wires
@@ -25,11 +26,20 @@ module $COMPONENT_NAME # (
 // Testbench functionality
 
 initial begin
+    clk_prd = 0.5;
+    
     $dumpfile ("$COMPONENT_NAME.vcd");
     $dumpvars (0, $COMPONENT_NAME);
-    #0 ;
+    #0 tb_sclk = 0; tb_srst <= 0;
+    repeat(RST_CLK_CYCLES) @(posedge tb_sclk);
+
+    @(posedge tb_sclk) tb_srst <= 1;
 
     #1000 $finish();
+end
+
+always begin
+    #(clk_prd/2) tb_sclk = !tb_sclk; 
 end
 
 endmodule 

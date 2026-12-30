@@ -439,7 +439,9 @@ inoremap <expr> <silent> <nowait> <CR> pumvisible() ? "<C-y>" : "<CR>"
 inoremap <expr> <silent> <nowait> <LeftMouse> pumvisible() ? "<C-y>" : "<LeftMouse>"
 
 " Tab: advance completition selection if pumvisible, Tab otherwise
-inoremap <expr> <silent> <nowait> <Tab> pumvisible() != 0 ? "<C-n>" : getline('.') == "" ? "<C-o>:call JumpToPrevIndent()<CR>" : "<Tab>"
+" inoremap <expr> <silent> <nowait> <Tab> pumvisible() != 0 ? "<C-n>" : getline('.') == "" ? "<C-o>:call JumpToPrevIndent()<CR>" : "<Tab>"
+inoremap <expr> <silent> <nowait> <Tab> pumvisible() != 0 ? snipMate#CanBeTriggered() ? "<C-y><c-r>=snipMate#TriggerSnippet()<CR>" : "<C-n>" : "<Tab>"
+" inoremap <expr> <silent> <nowait> <Enter> ((pumvisible() != 0) && (InComment() == 0)) ? "<C-y><c-r>=TriggerSnippet()<CR>" : "<Enter>"
 nnoremap <silent> <nowait> <Tab> >>
 
 " S-Tab: de-advance completition selection if pumvisible, inverse Tab otherwise
