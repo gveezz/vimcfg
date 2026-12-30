@@ -676,10 +676,14 @@ function! BetterBufferPrev() abort
 
 endfunction
 
-function! InComment(word)
-   let l:commidx = stridx(getline('.'), '//')
-   let l:wordidx = stridx(getline('.'), a:word)
-   return ((l:commidx >= 0) && (l:commidx < l:wordidx))
+" function! InComment(word)
+"    let l:commidx = stridx(getline('.'), '//')
+"    let l:wordidx = stridx(getline('.'), a:word)
+"    return ((l:commidx >= 0) && (l:commidx < l:wordidx))
+" endfunction
+
+function! InComment()
+  return synIDattr(synIDtrans(synID(line('.'), col('.'), 0)), 'name') =~? 'comment'
 endfunction
 
 function! AddFtDict()
